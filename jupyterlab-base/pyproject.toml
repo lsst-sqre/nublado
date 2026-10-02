@@ -57,7 +57,6 @@ lab = [
     "jupyter-ai-magic-commands",
     "jupyter-bokeh",
     "jupyter-console",
-    "jupyter-collaboration>=5.0.0a0",
     "jupyter-firefly-extensions",
     "jupyter-remote-desktop-proxy",
     "jupyter-resource-usage",
