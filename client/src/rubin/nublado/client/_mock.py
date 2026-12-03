@@ -26,7 +26,8 @@ from urllib.parse import parse_qs, urljoin, urlsplit
 from uuid import uuid4
 
 import websockets
-from httpx import URL, Request, Response
+from httpx import Request, Response
+from httpx2 import URL
 from rubin.gafaelfawr import GafaelfawrClient
 from rubin.repertoire import DiscoveryClient
 

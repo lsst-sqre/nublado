@@ -45,13 +45,15 @@ build-backend = 'setuptools.build_meta'
 
 [dependency-groups]
 dev = [
+    "httpx",
     "pytest",
     "pytest-asyncio",
     "pytest-cov",
+    "pytest-httpx2>=1",
     "pytest-sugar",
     "respx",
     "rubin-repertoire",
-    "safir>=14.3",
+    "safir>=16",
 ]
 nox = [
     "nox",
@@ -98,6 +100,9 @@ exclude_lines = [
 [tool.pytest.ini_options]
 asyncio_default_fixture_loop_scope = "function"
 asyncio_mode = "strict"
+markers = [
+    "httpx2: implemented by pytest-httpx2 but not registered correctly"
+]
 # The python_files setting is not for test detection (pytest will pick up any
 # test files named *_test.py without this setting) but to enable special
 # assert processing in any non-test supporting files under tests.  We

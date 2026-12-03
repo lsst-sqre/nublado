@@ -21,13 +21,13 @@ from ..support.gar import MockArtifactRegistry
 def mock_docker(
     data: NubladoData,
     mock_docker_images: dict[str, str],
-    respx_mock: respx.Router,
+    httpx2_mock: respx.Router,
 ) -> MockDockerRegistry:
     credential_path = data.path("registry/docker-creds.json")
     credential_store = DockerCredentialStore.from_path(credential_path)
     source = data.read_pydantic(DockerSource, "storage/docker-source")
     return register_mock_docker(
-        respx_mock, source, credential_store, tags=mock_docker_images
+        httpx2_mock, source, credential_store, tags=mock_docker_images
     )
 
 
@@ -172,9 +172,7 @@ def test_list_gar(
 
 @pytest.mark.usefixtures("mock_docker")
 def test_prune_docker(
-    data: NubladoData,
-    mock_docker_images: dict[str, str],
-    respx_mock: respx.Router,
+    data: NubladoData, mock_docker_images: dict[str, str]
 ) -> None:
     config_path = data.path("images/docker.yaml")
     credential_path = data.path("registry/docker-creds.json")

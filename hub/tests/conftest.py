@@ -30,22 +30,22 @@ def data(request: pytest.FixtureRequest) -> Data:
 
 
 @pytest.fixture
-def discovery_url(data: Data, respx_mock: respx.Router) -> str:
+def discovery_url(data: Data, httpx2_mock: respx.Router) -> str:
     path = data.path("discovery.json")
     base_url = "https://example.com/repertoire"
-    register_mock_discovery(respx_mock, path, base_url)
+    register_mock_discovery(httpx2_mock, path, base_url)
     return base_url
 
 
 @pytest_asyncio.fixture
 async def mock_lab_controller(
-    data: Data, discovery_url: str, respx_mock: respx.Router
+    data: Data, discovery_url: str, httpx2_mock: respx.Router
 ) -> MockLabController:
     discovery = DiscoveryClient(base_url=discovery_url)
     nublado_url = await discovery.url_for_internal("nublado-controller")
     assert nublado_url
     return register_mock_lab_controller(
-        respx_mock,
+        httpx2_mock,
         nublado_url,
         user_token="token-of-affection",
         admin_token=data.read_text("admin-token", strip=True),

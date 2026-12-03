@@ -12,6 +12,8 @@ from rubin.nublado.spawner._models import LabStatus
 
 from .support.controller import MockLabController
 
+pytestmark = [pytest.mark.httpx2(assert_all_called=False)]
+
 
 async def collect_progress(
     spawner: NubladoSpawner,

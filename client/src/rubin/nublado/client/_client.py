@@ -8,8 +8,7 @@ from contextlib import aclosing
 from datetime import UTC, datetime, timedelta
 
 import structlog
-from httpx import HTTPError, Timeout
-from httpx_sse import EventSource
+from httpx2 import EventSource, HTTPError, Timeout
 from pydantic import ValidationError
 from rubin.repertoire import DiscoveryClient
 from structlog.stdlib import BoundLogger
@@ -59,32 +58,34 @@ class JupyterSpawnProgress:
 
         Raises
         ------
-        httpx.HTTPError
+        httpx2.HTTPError
             Raised if a protocol error occurred while connecting to the
             EventStream API or reading or parsing a message from it.
         """
-        async with aclosing(self._source.aiter_sse()) as sse_events:
-            async for sse in sse_events:
-                try:
-                    event_dict = sse.json()
-                    event = SpawnProgressMessage(
-                        progress=event_dict["progress"],
-                        message=event_dict["message"],
-                        ready=event_dict.get("ready", False),
-                    )
-                except Exception as e:
-                    err = f"{type(e).__name__}: {e!s}"
-                    msg = f"Error parsing progress event, ignoring: {err}"
-                    self._logger.warning(msg, type=sse.event, data=sse.data)
-                    continue
+        async for sse in self._source:
+            try:
+                event_dict = sse.json()
+                if not isinstance(event_dict, dict):
+                    type_name = type(event_dict).__name__
+                    raise TypeError(f"Invalid SSE event of type {type_name}")
+                event = SpawnProgressMessage(
+                    progress=event_dict["progress"],
+                    message=event_dict["message"],
+                    ready=event_dict.get("ready", False),
+                )
+            except Exception as e:
+                err = f"{type(e).__name__}: {e!s}"
+                msg = f"Error parsing progress event, ignoring: {err}"
+                self._logger.warning(msg, type=sse.event, data=sse.data)
+                continue
 
-                # Log the event and yield it.
-                now = datetime.now(tz=UTC)
-                elapsed = int((now - self._start).total_seconds())
-                status = "complete" if event.ready else "in progress"
-                msg = f"Spawn {status} ({elapsed}s elapsed): {event.message}"
-                self._logger.info(msg, elapsed=elapsed, status=status)
-                yield event
+            # Log the event and yield it.
+            now = datetime.now(tz=UTC)
+            elapsed = int((now - self._start).total_seconds())
+            status = "complete" if event.ready else "in progress"
+            msg = f"Spawn {status} ({elapsed}s elapsed): {event.message}"
+            self._logger.info(msg, elapsed=elapsed, status=status)
+            yield event
 
 
 class NubladoClient:

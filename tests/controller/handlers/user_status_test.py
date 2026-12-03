@@ -3,7 +3,7 @@
 import asyncio
 
 import pytest
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from safir.testing.kubernetes import MockKubernetesApi
 
 from nublado.controller.config import Config

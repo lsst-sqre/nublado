@@ -37,6 +37,13 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     )
 
 
+def pytest_collection_modifyitems(
+    config: pytest.Config, items: list[pytest.Item]
+) -> None:
+    for item in items:
+        item.add_marker(pytest.mark.httpx2(assert_all_called=False))
+
+
 @pytest.fixture
 def client(
     logger: BoundLogger, username: str, token: str, mock_jupyter: MockJupyter
@@ -62,25 +69,25 @@ def logger() -> BoundLogger:
 def mock_discovery(
     *,
     data: Data,
-    respx_mock: respx.Router,
+    httpx2_mock: respx.Router,
     monkeypatch: pytest.MonkeyPatch,
     request: pytest.FixtureRequest,
 ) -> Discovery:
     monkeypatch.setenv("REPERTOIRE_BASE_URL", "https://example.com/repertoire")
     path = data.path(f"discovery/{request.param}.json")
-    return register_mock_discovery(respx_mock, path)
+    return register_mock_discovery(httpx2_mock, path)
 
 
 @pytest_asyncio.fixture
 async def mock_gafaelfawr(
-    mock_discovery: Discovery, respx_mock: respx.Router
+    mock_discovery: Discovery, httpx2_mock: respx.Router
 ) -> MockGafaelfawr:
-    return await register_mock_gafaelfawr(respx_mock)
+    return await register_mock_gafaelfawr(httpx2_mock)
 
 
 @pytest_asyncio.fixture
 async def mock_jupyter(
-    respx_mock: respx.Router, mock_discovery: Discovery
+    httpx2_mock: respx.Router, mock_discovery: Discovery
 ) -> AsyncGenerator[MockJupyter]:
     """Mock out JupyterHub and Jupyter labs.
 
@@ -92,7 +99,7 @@ async def mock_jupyter(
     discovery_client = DiscoveryClient()
     base_url = await discovery_client.url_for_ui("nublado")
     async with register_mock_jupyter(
-        respx_mock, use_subdomains=bool(base_url and "//nb." in base_url)
+        httpx2_mock, use_subdomains=bool(base_url and "//nb." in base_url)
     ) as mock:
         yield mock
 

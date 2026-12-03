@@ -34,7 +34,7 @@ JupyterHub's cookie will be set on, for example, the hostname ``nb.data.example.
 If JupyterHub and JupyterLab are hosted in the same domain (not recommended for web security reasons), the JupyterLab cookies are path-scoped to only the routes that the proxy will send to JupyterLab.
 
 Note that the cookies for different users should probably be assumed to conflict, so the client must use a separate client-side cookie jar for each user.
-The Nublado client achieves this by creating a separate HTTPX_ ``AsyncClient`` for each user.
+The Nublado client achieves this by creating a separate HTTPX2_ ``AsyncClient`` for each user.
 
 JupyterLab domain discovery
 ===========================

@@ -3,7 +3,7 @@
 from pathlib import Path
 from urllib.parse import urljoin
 
-from httpx import AsyncClient, HTTPError, Response
+from httpx2 import AsyncClient, HTTPError, Response
 from safir.http import PaginationLinkData
 from structlog.stdlib import BoundLogger
 
