@@ -7,7 +7,7 @@ import pytest_asyncio
 import respx
 from asgi_lifespan import LifespanManager
 from fastapi import FastAPI
-from httpx import ASGITransport, AsyncClient
+from httpx2 import ASGITransport, AsyncClient
 from kubernetes_asyncio.client import (
     V1Namespace,
     V1ObjectMeta,
@@ -74,7 +74,7 @@ async def app(
 
 @pytest_asyncio.fixture
 async def client(app: FastAPI) -> AsyncIterator[AsyncClient]:
-    """Return an ``httpx.AsyncClient`` configured to talk to the test app."""
+    """Return an ``httpx2.AsyncClient`` configured to talk to the test app."""
     async with AsyncClient(
         transport=ASGITransport(app=app), base_url=TEST_BASE_URL
     ) as client:
@@ -103,14 +103,14 @@ async def factory(
 
 @pytest.fixture
 def mock_docker(
-    config: Config, data: NubladoData, respx_mock: respx.Router
+    config: Config, data: NubladoData, httpx2_mock: respx.Router
 ) -> MockDockerRegistry:
     assert isinstance(config.images.source, DockerSource)
     credentials_path = config.images.docker_credentials_path
     assert credentials_path
     credentials_store = DockerCredentialStore.from_path(credentials_path)
     return register_mock_docker(
-        respx_mock,
+        httpx2_mock,
         config.images.source,
         credentials_store,
         tags=data.read_json("registry/docker"),
@@ -119,8 +119,8 @@ def mock_docker(
 
 
 @pytest_asyncio.fixture
-async def mock_gafaelfawr(respx_mock: respx.Router) -> MockGafaelfawr:
-    return await register_mock_gafaelfawr(respx_mock)
+async def mock_gafaelfawr(httpx2_mock: respx.Router) -> MockGafaelfawr:
+    return await register_mock_gafaelfawr(httpx2_mock)
 
 
 @pytest.fixture
@@ -141,10 +141,10 @@ def mock_kubernetes(data: NubladoData) -> Iterator[MockKubernetesApi]:
 
 @pytest.fixture
 def mock_slack(
-    config: Config, respx_mock: respx.Router
+    config: Config, httpx2_mock: respx.Router
 ) -> Iterator[MockSlackWebhook]:
     config.slack_webhook = SecretStr("https://slack.example.com/webhook")
-    yield mock_slack_webhook(config.slack_webhook, respx_mock)
+    yield mock_slack_webhook(config.slack_webhook, httpx2_mock)
     config.slack_webhook = None
 
 

@@ -2,9 +2,11 @@
 
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import Self
+from typing import Any, Self
 
-from httpx_sse import ServerSentEvent
+from httpx2 import ServerSentEvent
+
+__all__ = ["LabStatus", "SpawnEvent"]
 
 
 class LabStatus(StrEnum):
@@ -59,7 +61,11 @@ class SpawnEvent:
             Current progress percentage, if the event doesn't specify one.
         """
         try:
-            data = sse.json()
+            raw_data = sse.json()
+            if not isinstance(raw_data, dict):
+                type_name = type(raw_data).__name__
+                raise TypeError(f"Invalid SSE response of type {type_name}")
+            data: dict[str, Any] = raw_data
             if not (set(data.keys()) <= {"message", "progress"}):
                 raise ValueError("Invalid key in SSE data")
             if "progress" in data:

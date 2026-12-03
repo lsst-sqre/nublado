@@ -2,7 +2,7 @@
 .. _d20 creature sizes: https://www.d20srd.org/srd/combat/movementPositionAndDistance.htm#bigandLittleCreaturesInCombat
 .. _downward API: https://kubernetes.io/docs/concepts/workloads/pods/downward-api/
 .. _Gafaelfawr: https://gafaelfawr.lsst.io/
-.. _HTTPX: https://www.python-httpx.org/
+.. _HTTPX2: https://pydantic.dev/docs/httpx2/get-started/
 .. _kubernetes-asyncio: https://github.com/tomplus/kubernetes_asyncio
 .. _Jinja: https://jinja.palletsprojects.com/en/stable/
 .. _JupyterHub: https://jupyter.org/hub
@@ -15,10 +15,11 @@
 .. _Nublado Phalanx application: https://phalanx.lsst.io/applications/nublado/index.html
 .. _Phalanx: https://phalanx.lsst.io/
 .. _prek: https://prek.j178.dev/
+.. _pytest: https://docs.pytest.org/en/stable/
+.. _pytest-httpx2: https://github.com/lundberg/pytest-httpx2
 .. _Repertoire: https://repertoire.lsst.io/
 .. _RESPX: https://lundberg.github.io/respx/
 .. _Ruff: https://docs.astral.sh/ruff/
-.. _pytest: https://docs.pytest.org/en/stable/
 .. _sciplat-lab: https://github.com/lsst-sqre/sciplat-lab
 .. _scriv: https://scriv.readthedocs.io/en/stable/
 .. _semver: https://semver.org/

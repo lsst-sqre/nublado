@@ -22,7 +22,7 @@ classifiers = [
 requires-python = ">=3.13"
 dependencies = [
     "httpx<1",
-    "httpx-sse>=0.4.1,<1",
+    "httpx2>=2,<3",
     "pydantic>2.11,<3",
     "rubin-gafaelfawr<17",
     "rubin-repertoire<4",
@@ -49,6 +49,7 @@ dev = [
     "pytest",
     "pytest-asyncio",
     "pytest-cov",
+    "pytest-httpx2",
     "pytest-sugar",
     "respx",
 ]
@@ -108,6 +109,9 @@ filterwarnings = [
     # generators
     "ignore:.*method 'aclose' of 'Response.aiter_lines':RuntimeWarning",
 ]
+markers = [
+    "httpx2: implemented by pytest-httpx2 but not registered correctly"
+]
 # The python_files setting is not for test detection (pytest will pick up any
 # test files named *_test.py without this setting) but to enable special
 # assert processing in any non-test supporting files under tests.  We
@@ -130,3 +134,8 @@ required-environments = [
     "sys_platform == 'manylinux' and platform_machine == 'x86_64'",
     "sys_platform == 'manylinux' and platform_machine == 'aarch64'",
 ]
+
+[tool.uv.sources]
+safir = { git = "https://github.com/lsst-sqre/safir" }
+rubin-gafaelfawr = { git = "https://github.com/lsst-sqre/gafaelfawr", subdirectory = "client", branch = "t/DM-56973" }
+rubin-repertoire = { git = "https://github.com/lsst-sqre/repertoire", subdirectory = "client", branch = "t/DM-56973" }

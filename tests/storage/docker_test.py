@@ -4,7 +4,7 @@ import os
 
 import pytest
 import respx
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from structlog import get_logger
 
 from nublado.exceptions import DockerInvalidUrlError
@@ -42,7 +42,7 @@ async def test_api(
     source: DockerSource,
     credential_store: DockerCredentialStore,
     docker_client: DockerStorageClient,
-    respx_mock: respx.Router,
+    httpx2_mock: respx.Router,
 ) -> None:
     tag_names = {
         "w_2021_21",
@@ -55,7 +55,7 @@ async def test_api(
     }
     tags = {t: "sha256:" + os.urandom(32).hex() for t in tag_names}
     register_mock_docker(
-        respx_mock, source, credential_store, tags=tags, paginate=True
+        httpx2_mock, source, credential_store, tags=tags, paginate=True
     )
     assert await docker_client.list_tags(source) == tag_names
     digest = await docker_client.get_image_digest(source, "w_2021_21")
@@ -70,12 +70,12 @@ async def test_api_nonpaginated(
     source: DockerSource,
     credential_store: DockerCredentialStore,
     docker_client: DockerStorageClient,
-    respx_mock: respx.Router,
+    httpx2_mock: respx.Router,
 ) -> None:
     tag_names = {"w_2021_21", "w_2021_22", "d_2021_06_14", "d_2021_06_15"}
     tags = {t: "sha256:" + os.urandom(32).hex() for t in tag_names}
     register_mock_docker(
-        respx_mock, source, credential_store, tags=tags, paginate=False
+        httpx2_mock, source, credential_store, tags=tags, paginate=False
     )
     assert await docker_client.list_tags(source) == tag_names
     digest = await docker_client.get_image_digest(source, "w_2021_21")
@@ -90,11 +90,11 @@ async def test_bearer_auth(
     source: DockerSource,
     credential_store: DockerCredentialStore,
     docker_client: DockerStorageClient,
-    respx_mock: respx.Router,
+    httpx2_mock: respx.Router,
 ) -> None:
     tags = {"r23_0_4": "sha256:" + os.urandom(32).hex()}
     register_mock_docker(
-        respx_mock, source, credential_store, tags=tags, require_bearer=True
+        httpx2_mock, source, credential_store, tags=tags, require_bearer=True
     )
     assert await docker_client.list_tags(source) == {"r23_0_4"}
     digest = await docker_client.get_image_digest(source, "r23_0_4")
@@ -107,12 +107,12 @@ async def test_duplicate_url(
     source: DockerSource,
     credential_store: DockerCredentialStore,
     docker_client: DockerStorageClient,
-    respx_mock: respx.Router,
+    httpx2_mock: respx.Router,
 ) -> None:
     tag_names = {"w_2021_21", "w_2021_22", "d_2021_06_14", "d_2021_06_15"}
     tags = {t: "sha256:" + os.urandom(32).hex() for t in tag_names}
     register_mock_docker(
-        respx_mock,
+        httpx2_mock,
         source,
         credential_store,
         tags=tags,

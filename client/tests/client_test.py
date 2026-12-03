@@ -382,9 +382,9 @@ async def test_redirect_loop(
         await client.auth_to_hub()
     assert "/hub/home" in exc_info.value.message
 
-    # The errors from httpx-sse are unfortunately not great and will complain
-    # about the Content-Type instead of showing the actual error. This may
-    # require upstream fixes to get better error reports.
+    # The errors from httpx2 for SSE are unfortunately not great and will
+    # complain about the Content-Type instead of showing the actual error.
+    # This may require upstream fixes to get better error reports.
     mock_jupyter.set_redirect_loop(enabled=False)
     await client.auth_to_hub()
     await client.spawn_lab(NubladoImageByClass())

@@ -5,7 +5,7 @@ from typing import Any
 from unittest.mock import ANY
 
 import pytest
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from kubernetes_asyncio.client import ApiException
 from safir.models import ErrorModel
 from safir.testing.kubernetes import MockKubernetesApi
