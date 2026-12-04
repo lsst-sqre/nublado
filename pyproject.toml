@@ -22,10 +22,10 @@ requires-python = ">=3.14"
 dependencies = [
     "aiojobs>=1",
     "bitmath>=2",
+    "fastapi>=0.100",
     "google-api-core>=2",
     "google-cloud-artifact-registry>=1",
-    "httpx>=0.28",
-    "fastapi>=0.100",
+    "httpx2>=2",
     "jinja2>=3",
     "kubernetes-asyncio>=33",
     "pydantic>=2.10",
@@ -58,11 +58,12 @@ dev = [
     "anys",
     "asgi-lifespan",
     "coverage[toml]",
-    "httpx-sse",
+    "httpx>=0.28",
     "pyfakefs>=6",
     "pytest",
     "pytest-asyncio",
     "pytest-cov",
+    "pytest-httpx2>=1",
     "pytest-sugar",
     "pytest-timeout",
     "respx",
@@ -131,6 +132,9 @@ asyncio_mode = "strict"
 filterwarnings = [
     # dataclases-avroschema hasn't been fully updated for Python 3.14
     "ignore:.*Core Pydantic V1 functionality.*:UserWarning",
+]
+markers = [
+    "httpx2: implemented by pytest-httpx2 but not registered correctly"
 ]
 norecursedirs = ["client/*", "hub/*"]
 # The python_files setting is not for test detection (pytest will pick up any
@@ -226,6 +230,10 @@ skip_fragments = "_template.md.jinja"
 [tool.setuptools_scm]
 
 [tool.uv]
+# opentelemetry-api 1.46.0 is incompatible with fastapi 0.165.1
+constraint-dependencies = [
+    "opentelemetry-api<1.46",
+]
 required-environments = [
     "sys_platform == 'manylinux' and platform_machine == 'x86_64'",
     "sys_platform == 'manylinux' and platform_machine == 'aarch64'",
@@ -236,6 +244,9 @@ rubin-nublado-authenticator = { path = "hub/plugins/authenticator", editable = t
 rubin-nublado-client = { path = "client", editable = true }
 rubin-nublado-spawner = { path = "hub/plugins/spawner", editable = true }
 rubin-nublado-startup = { workspace = true }
+safir = { git = "https://github.com/lsst-sqre/safir" }
+rubin-gafaelfawr = { git = "https://github.com/lsst-sqre/gafaelfawr", subdirectory = "client", branch = "t/DM-56973" }
+rubin-repertoire = { git = "https://github.com/lsst-sqre/repertoire", subdirectory = "client", branch = "t/DM-56973" }
 
 [tool.uv.workspace]
 members = ["jupyterlab-base"]

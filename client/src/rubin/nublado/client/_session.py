@@ -401,7 +401,7 @@ class JupyterLabSessionManager:
         # Initially, it was implemented as a generator, but when using that
         # approach the code after the yield in the generator was called at an
         # arbitrary time in the future, rather than when the context manager
-        # exited. This meant that it was often called after the HTTPX client
+        # exited. This meant that it was often called after the HTTPX2 client
         # had been closed, which meant it was unable to delete the lab session
         # and raised background exceptions. This approach allows more explicit
         # control of when the context manager is shut down and ensures it

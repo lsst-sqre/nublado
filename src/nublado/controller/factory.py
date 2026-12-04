@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Self
 
 import structlog
-from httpx import AsyncClient, Limits
+from httpx2 import AsyncClient, Limits
 from kubernetes_asyncio.client.api_client import ApiClient, Configuration
 from rubin.gafaelfawr import GafaelfawrClient
 from rubin.repertoire import DiscoveryClient

@@ -17,8 +17,8 @@ It simulates the subset of the JupyterHub and JupyterLab API used by the Nublado
 Creating the mock in a test fixture
 ===================================
 
-`MockJupyter` requires RESPX_ in addition to :py:mod:`rubin.nublado.client`.
-Add ``respx`` to your project's development dependencies.
+`MockJupyter` requires RESPX_ and pytest-httpx2_ in addition to :py:mod:`rubin.nublado.client`.
+Add ``respx`` and ``pytest-httpx2`` to your project's development dependencies.
 
 Then, add a fixture (usually to :file:`tests/conftest.py`) that calls `register_mock_jupyter` and yields the `MockJupyter` object.
 
@@ -34,10 +34,13 @@ Then, add a fixture (usually to :file:`tests/conftest.py`) that calls `register_
 
     @pytest_asyncio.fixture
     async def mock_jupyter(
-        respx_mock: respx.Router, mock_gafaelfawr: MockGafaelfawr
+        httpx2_mock: respx.Router, mock_gafaelfawr: MockGafaelfawr
     ) -> AsyncGenerator[MockJupyter]:
-        async with register_mock_jupyter(respx_mock) as mock:
+        async with register_mock_jupyter(httpx2_mock) as mock:
             yield mock
+
+See the `Safir documentation <https://safir.lsst.io/user-guide/http-client.html#testing-considerations>`__ for more details about mocking HTTPX2.
+In particular, it is very likely that not all Nublado mocks will be called by your tests, so you will need to follow the instructions there to tell pytest-httpx2 to not fail on uncalled mocks.
 
 .. warning::
 
@@ -64,12 +67,12 @@ A simple Repertoire mock configuration that will work for most Nublado client te
 
    @pytest.fixture
    def mock_discovery(
-       respx_mock: respx.Router,
+       httpx2_mock: respx.Router,
        monkeypatch: pytest.MonkeyPatch,
    ) -> Discovery:
        monkeypatch.setenv("REPERTOIRE_BASE_URL", "https://example.com/repertoire")
        path = Path(__file__).parent / "data" / "discovery.json"
-       return register_mock_discovery(respx_mock, path)
+       return register_mock_discovery(httpx2_mock, path)
 
 You will need to provide :file:`tests/data/discovery.json`.
 Nublado asks for the URL of the UI service ``nublado`` and uses the Gafaelfawr client, which asks for the URL of version ``v1`` of the the internal service ``gafaelfawr``.
@@ -120,9 +123,9 @@ A simple mock configuration that will work for most Nublado client testing use c
 
    @pytest_asyncio.fixture
    async def mock_gafaelfawr(
-       mock_discovery: Discovery, respx_mock: respx.Router
+       mock_discovery: Discovery, httpx2_mock: respx.Router
    ) -> MockGafaelfawr:
-       return await register_mock_gafaelfawr(respx_mock)
+       return await register_mock_gafaelfawr(httpx2_mock)
 
 The tokens used to authenticate to the mock inside the test suite must be created with `~rubin.gafaelfawr.MockGafaelfawr.create_token`, and user information for that user must be registered with `~rubin.gafaelfawr.MockGafaelfawr.set_user_info`.
 A common set of fixtures to handle that would be something like:
