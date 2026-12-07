@@ -7,8 +7,7 @@ from typing import Any
 from unittest.mock import ANY
 
 import pytest
-from httpx import AsyncClient
-from httpx_sse import aconnect_sse
+from httpx2 import AsyncClient
 from jinja2 import Template
 from kubernetes_asyncio.client import (
     ApiException,
@@ -53,11 +52,8 @@ async def get_lab_events(
     """
     url = f"/nublado/spawner/v1/labs/{username}/events"
     headers = {"X-Auth-Request-User": username}
-    async with aconnect_sse(client, "GET", url, headers=headers) as source:
-        return [
-            {"event": sse.event, "data": sse.data}
-            async for sse in source.aiter_sse()
-        ]
+    async with client.sse(url, headers=headers) as source:
+        return [{"event": sse.event, "data": sse.data} async for sse in source]
 
 
 @pytest.mark.asyncio

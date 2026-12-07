@@ -7,8 +7,7 @@ from functools import wraps
 from pathlib import Path
 from typing import Any, Concatenate
 
-from httpx import AsyncClient, HTTPError, Limits, Response
-from httpx_sse import ServerSentEvent, aconnect_sse
+from httpx2 import AsyncClient, HTTPError, Limits, Response, ServerSentEvent
 from jupyterhub.spawner import Spawner
 from rubin.repertoire import DiscoveryClient, RepertoireError
 from traitlets import Unicode, default
@@ -31,7 +30,7 @@ _CLIENT: AsyncClient | None = None
 def _convert_exception[**P, T](
     f: Callable[Concatenate["NubladoSpawner", P], Coroutine[None, None, T]],
 ) -> Callable[Concatenate["NubladoSpawner", P], Coroutine[None, None, T]]:
-    """Convert ``httpx`` exceptions to `ControllerWebError`."""
+    """Convert HTTPX2 exceptions to `ControllerWebError`."""
 
     @wraps(f)
     async def wrapper(
@@ -67,10 +66,10 @@ class NubladoSpawner(Spawner):
 
     Notes
     -----
-    This class uses a single process-global shared `httpx.AsyncClient` to make
-    all of its HTTP requests, rather than using one per instantiation of the
-    spawner class. Each user gets their own spawner, so this approach allows
-    all requests to share a connection pool.
+    This class uses a single process-global shared `httpx2.AsyncClient` to
+    make all of its HTTP requests, rather than using one per instantiation of
+    the spawner class. Each user gets their own spawner, so this approach
+    allows all requests to share a connection pool.
 
     This client is created on first use and never shut down. To be strictly
     correct, it should be closed properly when the JupyterHub process is
@@ -123,7 +122,7 @@ class NubladoSpawner(Spawner):
 
     @property
     def _client(self) -> AsyncClient:
-        """Shared `httpx.AsyncClient`.
+        """Shared `httpx2.AsyncClient`.
 
         The maximum connection pool size has to be larger than the number of
         simultaneous spawns that we want to support, or JupyterHub will time
@@ -514,12 +513,12 @@ class NubladoSpawner(Spawner):
 
         Returns
         -------
-        httpx.Response
+        httpx2.Response
             Response from the Nublado lab controller.
 
         Raises
         ------
-        httpx.HTTPError
+        httpx2.HTTPError
             Raised if the call to the Nublado lab controller failed.
         """
         return await self._client.post(
@@ -537,7 +536,7 @@ class NubladoSpawner(Spawner):
 
         Raises
         ------
-        httpx.HTTPError
+        httpx2.HTTPError
             Raised on failure to talk to the lab controller or a failure
             response from the lab controller.
         MissingFieldError
@@ -571,7 +570,7 @@ class NubladoSpawner(Spawner):
 
         Raises
         ------
-        httpx.HTTPError
+        httpx2.HTTPError
             Raised on failure to talk to the lab controller or a failure
             response from the lab controller.
         InvalidAuthStateError
@@ -580,12 +579,11 @@ class NubladoSpawner(Spawner):
             `~rsp_restspawner.auth.GafaelfawrAuthenticator`.
         """
         url = await self._controller_url("labs", self.user.name, "events")
-        kwargs = {
-            "timeout": timeout.total_seconds(),
-            "headers": await self._user_authorization(),
-        }
-        async with aconnect_sse(self._client, "GET", url, **kwargs) as source:
-            async for sse in source.aiter_sse():
+        headers = await self._user_authorization()
+        async with self._client.sse(
+            url, timeout=timeout.total_seconds(), headers=headers
+        ) as source:
+            async for sse in source:
                 yield sse
 
     def _admin_authorization(self) -> dict[str, str]:

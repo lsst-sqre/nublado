@@ -1,6 +1,6 @@
 """Test exception classes for the Nublado client."""
 
-from httpx import HTTPError, Request, Response
+from httpx2 import HTTPError, Request, Response
 from safir.slack.blockkit import SlackCodeBlock, SlackTextBlock
 
 from rubin.nublado.client import NubladoWebError

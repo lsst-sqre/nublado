@@ -4,7 +4,7 @@ from collections.abc import AsyncGenerator
 from contextlib import aclosing, asynccontextmanager
 from typing import Self
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from structlog import get_logger
 from structlog.stdlib import BoundLogger
 

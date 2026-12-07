@@ -22,11 +22,11 @@ classifiers = [
 requires-python = ">=3.13"
 dependencies = [
     "httpx<1",
-    "httpx-sse>=0.4.1,<1",
+    "httpx2>=2,<3",
     "pydantic>2.11,<3",
-    "rubin-gafaelfawr<17",
-    "rubin-repertoire<4",
-    "safir<16",
+    "rubin-gafaelfawr>=17,<18",
+    "rubin-repertoire>=4,<5",
+    "safir>=16,<17",
     "structlog",
     "websockets>=14,<18",
 ]
@@ -49,6 +49,7 @@ dev = [
     "pytest",
     "pytest-asyncio",
     "pytest-cov",
+    "pytest-httpx2",
     "pytest-sugar",
     "respx",
 ]
@@ -107,6 +108,9 @@ filterwarnings = [
     # Arguably a bug in Python 3.13 with async iterators implemented using
     # generators
     "ignore:.*method 'aclose' of 'Response.aiter_lines':RuntimeWarning",
+]
+markers = [
+    "httpx2: implemented by pytest-httpx2 but not registered correctly"
 ]
 # The python_files setting is not for test detection (pytest will pick up any
 # test files named *_test.py without this setting) but to enable special

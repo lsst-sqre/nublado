@@ -1,7 +1,7 @@
 """Test the routes for the root path both internally and externally."""
 
 import pytest
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 
 from nublado.controller.config import Config
 

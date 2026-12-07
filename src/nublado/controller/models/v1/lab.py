@@ -487,7 +487,7 @@ class ResourceQuantity(BaseModel):
                 " representing whole cores, with up to 3 decimal places, like"
                 " 1.234"
             ),
-            examples=[1.5, "500m", "1.5"],
+            examples=["500m", "1.5"],
         ),
         BeforeValidator(cpu_to_cores),
     ]
@@ -499,7 +499,7 @@ class ResourceQuantity(BaseModel):
             description=(
                 "Amount of memory in bytes. Also accepts strings with SI"
                 " suffixes, which will be converted to bytes. Be sure to use"
-                " the suffix with ``i`` to indicate powers of two (1024 rather"
+                " the suffix with i to indicate powers of two (1024 rather"
                 " than 1000) if that is desired."
             ),
             examples=[1073741824, "1Gi", "1073741824"],

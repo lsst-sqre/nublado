@@ -1,7 +1,7 @@
 """Tests for the form handlers."""
 
 import pytest
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 
 from ...support.config import configure
 from ...support.data import NubladoData

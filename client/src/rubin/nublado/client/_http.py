@@ -9,8 +9,14 @@ from typing import Any, Concatenate, Literal
 from urllib.parse import urljoin, urlsplit
 
 import websockets
-from httpx import AsyncClient, Cookies, HTTPError, Response, Timeout
-from httpx_sse import EventSource, aconnect_sse
+from httpx2 import (
+    AsyncClient,
+    Cookies,
+    EventSource,
+    HTTPError,
+    Response,
+    Timeout,
+)
 from rubin.repertoire import DiscoveryClient
 from structlog.stdlib import BoundLogger
 from websockets.asyncio.client import ClientConnection
@@ -34,7 +40,7 @@ def _convert_exception[**P, T](
         Concatenate["JupyterAsyncClient", P], Coroutine[None, None, T]
     ],
 ) -> Callable[Concatenate["JupyterAsyncClient", P], Coroutine[None, None, T]]:
-    """Convert HTTPX exceptions to Nublado exceptions."""
+    """Convert HTTPX2 exceptions to Nublado exceptions."""
 
     @wraps(f)
     async def wrapper(
@@ -71,7 +77,7 @@ class JupyterAsyncClient:
     - ``Sec-Fetch-Mode`` must be set to appropriate values on different
       requests to avoid annoying logs messages or XSRF validation failures.
 
-    This wrapper around an HTTPX ``AsyncClient`` handles that complexity and
+    This wrapper around an HTTPX2 ``AsyncClient`` handles that complexity and
     exposes a simple API to the rest of the Nublado client.
 
     Parameters
@@ -104,7 +110,7 @@ class JupyterAsyncClient:
         self._logger = logger
         self._username = username
 
-        # Every instance of this client uses a separate HTTPX AsyncClient so
+        # Every instance of this client uses a separate HTTPX2 AsyncClient so
         # that it has a separate cookie jar, since the cookies set by
         # JupyterHub and JupyterLab are user-specific and would overwrite each
         # other if the same client were reused.
@@ -142,7 +148,7 @@ class JupyterAsyncClient:
 
         Returns
         -------
-        httpx.Response
+        httpx2.Response
             HTTP response at the end of any redirect chain.
 
         Raises
@@ -188,7 +194,7 @@ class JupyterAsyncClient:
 
         Returns
         -------
-        httpx.Response
+        httpx2.Response
             HTTP response at the end of any redirect chain.
 
         Raises
@@ -235,7 +241,7 @@ class JupyterAsyncClient:
         """
         url = await self._url_for(route)
         headers = await self._headers_for(route, add_referer=True)
-        return aconnect_sse(self._client, "GET", url, headers=headers)
+        return self._client.sse(url, headers=headers)
 
     @_convert_exception
     async def open_websocket(
@@ -311,7 +317,7 @@ class JupyterAsyncClient:
             Data for a POST body formatted as JSON. Only one of ``contents``,
             ``data``, or ``json`` may be specified.
         timeout
-            HTTPX timeout settings, overriding the defaults.
+            HTTPX2 timeout settings, overriding the defaults.
         add_referer
             Whether to add a ``Referer`` header pointing to the JupyterHub
             home page. This is required by JupyterHub in some cases.
@@ -323,7 +329,7 @@ class JupyterAsyncClient:
 
         Returns
         -------
-        httpx.Response
+        httpx2.Response
             HTTP response at the end of any redirect chain.
 
         Raises

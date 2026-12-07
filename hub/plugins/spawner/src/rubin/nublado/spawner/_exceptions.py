@@ -7,7 +7,7 @@ and improved code readability.
 
 from typing import Self
 
-from httpx import HTTPError, HTTPStatusError, RequestError
+from httpx2 import HTTPError, HTTPStatusError, RequestError
 
 __all__ = [
     "ControllerWebError",
@@ -39,12 +39,12 @@ class ControllerWebError(Exception):
 
     @classmethod
     def from_exception(cls, exc: HTTPError) -> Self:
-        """Create an exception from an httpx exception.
+        """Create an exception from an HTTPX2 exception.
 
         Parameters
         ----------
         exc
-            Exception from httpx.
+            Exception from HTTPX2.
 
         Returns
         -------

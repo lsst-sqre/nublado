@@ -60,7 +60,8 @@ Known bugs
   Instead, only allow a specific list of remote authentication endpoints.
   Currently, we would potentially leak authentication credentials if someone could tamper with the ``WWW-Authenticate`` reply.
 
-- httpx timeouts don't seem to be honored with server-sent event streams.
+- HTTPX timeouts don't seem to be honored with server-sent event streams.
+  This needs to be rechecked with HTTPX2.
 
 New features
 ------------
