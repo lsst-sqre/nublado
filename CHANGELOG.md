@@ -6,6 +6,24 @@ Find changes for the upcoming release in the project's [changelog.d directory](h
 
 <!-- scriv-insert-here -->
 
+<a id='changelog-17.0.0'></a>
+## 17.0.0 (2026-12-07)
+
+### Backwards-incompatible changes
+
+- Use HTTPX2 instead of HTTPX in the Nublado client. Tests that mock the client must now use pytest-httpx2 and its `httpx2_mock` fixture instead of using the `respx_mock` fixture directly. See the [testing documentation](https://nublado.lsst.io/user-guide/testing.html) for more information.
+
+### New features
+
+- Add `ReadWriteOnce` and `ReadWriteOncePod` to the allowable access modes for persistent volume claims for user lab pods. These access modes can only be used with storage backends that create new volumes for each persistent volume claim, since every user lab pod has the same set of persistent volume claims.
+
+### Bug fixes
+
+- Update JupyterHub to 5.5.5 (Zero to JupyterHub 4.4.5), fixing several security vulnerabilities.
+- Use the correct settings file name when overriding the default JupterLab log limit during lab startup.
+- When cloning repositories in the optional tutorials `CronJob`, prevent Git from running background garbage collection. This could leave the Git repository in an unstable state when the `CronJob` pod exited.
+- Run JupyterLab under `tini` so that signals and zombie processes are handled correctly.
+
 <a id='changelog-16.1.0'></a>
 ## 16.1.0 (2026-09-24)
 
