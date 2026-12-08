@@ -6,6 +6,13 @@ Find changes for the upcoming release in the project's [changelog.d directory](h
 
 <!-- scriv-insert-here -->
 
+<a id='changelog-17.0.1'></a>
+## 17.0.1 (2026-12-07)
+
+### Bug fixes
+
+- Revert the fix for the settings file name when overriding the JupyterLab log limit. This file is JSON5, not JSON, so Nublado 17.0.0 failed to start with this fix. For now, restore the previous incorrect behavior of updating the wrong file name.
+
 <a id='changelog-17.0.0'></a>
 ## 17.0.0 (2026-12-07)
 
