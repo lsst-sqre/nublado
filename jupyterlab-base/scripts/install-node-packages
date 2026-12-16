@@ -13,5 +13,5 @@ npm install --global skills
 
 # Not sure this works globally, but let's find out.
 
-npx skills add vercel-labs/agent-skills
-npx skills install jupyter-ai-contrib/nb-cli
+npx skills add  --agent '*' -y vercel-labs/agent-skills
+npx skills install  --agent '*' -y jupyter-ai-contrib/nb-cli
