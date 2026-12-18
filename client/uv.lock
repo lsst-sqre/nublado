@@ -1268,7 +1268,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">2.11,<3" },
     { name = "rubin-gafaelfawr", specifier = ">=17,<18" },
     { name = "rubin-repertoire", specifier = ">=4,<5" },
-    { name = "safir", specifier = ">=16,<17" },
+    { name = "safir", specifier = ">=16,<18" },
     { name = "structlog" },
     { name = "websockets", specifier = ">=14,<18" },
 ]
