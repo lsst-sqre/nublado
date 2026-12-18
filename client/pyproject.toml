@@ -27,7 +27,7 @@ dependencies = [
     "pydantic>2.11,<3",
     "rubin-gafaelfawr>=17,<18",
     "rubin-repertoire>=4,<5",
-    "safir>=16,<17",
+    "safir>=16,<18",
     "structlog",
     "websockets>=14,<18",
 ]

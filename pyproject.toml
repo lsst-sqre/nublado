@@ -236,6 +236,7 @@ required-environments = [
 ]
 
 [tool.uv.sources]
+safir = { git = "https://github.com/lsst-sqre/safir", branch = "tickets/DM-57358" }
 rubin-nublado-authenticator = { path = "hub/plugins/authenticator", editable = true }
 rubin-nublado-client = { path = "client", editable = true }
 rubin-nublado-spawner = { path = "hub/plugins/spawner", editable = true }
