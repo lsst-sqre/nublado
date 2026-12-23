@@ -22,6 +22,7 @@ LAB_STATIC_CMD_ARGS = [
     "--ip=0.0.0.0",
     "--port=8888",
     "--no-browser",
+    "--StaticFileHandler.allowed_symlink_directory=/",
     "--ContentsManager.allow_hidden=True",
     "--FileContentsManager.hide_globs=[]",
     "--KernelSpecManager.ensure_native_kernel=False",
