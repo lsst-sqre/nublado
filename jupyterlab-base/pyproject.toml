@@ -36,6 +36,8 @@ build-backend = 'setuptools.build_meta'
 
 [dependency-groups]
 # Additional packages used in JupyterLab at runtime.
+# I *think* the race behavior evident in ipykernel 7 (most obviously manifest
+#  in matplotlib outputs) was fixed in 7.1.0
 lab = [
     "astrowidgets",
     "black-nb",
@@ -43,16 +45,21 @@ lab = [
     "datashader",
     "geoviews",
     "holoviews",
-    'ipykernel>=6.0.0,!= 7.*',
+    'ipykernel>=7.4.0',
     "ipydatawidgets",
     "ipympl",
     "ipyvolume",
     "ipyvuetify",
     "ipywebrtc",
     "ipywidgets",
+    "jupyter-ai",
+    "jupyter-ai-litellm",
+    "jupyter-ai-magic-commands",
     "jupyter-bokeh",
+    "jupyter-collaboration",
     "jupyter-console",
     "jupyter-firefly-extensions",
+    "jupyter-remote-desktop-proxy",
     "jupyter-resource-usage",
     "jupyter-server-proxy",
     "jupyterhub",
@@ -60,6 +67,7 @@ lab = [
     "jupyterlab-execute-time",
     "jupyterlab-iframe",
     "jupyterlab-widgets",
+    "nb-cli",
     "nbconvert",
     "nbdime",
     "notebook",
@@ -67,7 +75,7 @@ lab = [
     "panel",
     "plotly",
     "pythreejs",
-    "rsp-jupyter-extensions>=0.27.2",
+    "rsp-jupyter-extensions>=0.27.3",
     "sidecar",
 ]
 
